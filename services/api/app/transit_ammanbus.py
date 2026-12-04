@@ -313,6 +313,12 @@ class AmmanBusClient:
             "sweileh": (32.0197, 35.8347, "Sweileh", "صويلح"),
             "sports city": (31.9936, 35.8579, "Sports City", "المدينة الرياضية"),
             "7th circle": (31.9560, 35.8690, "7th Circle", "الدوار السابع"),
+            "abdali": (31.9614, 35.9065, "Abdali", "العبدلي"),
+            "mecca mall": (31.9306, 35.8759, "Mecca Mall", "مكة مول"),
+            "jubeiha": (32.0150, 35.8710, "Jubeiha", "الجبيهة"),
+            "marka": (31.9800, 35.9900, "Marka", "ماركا"),
+            "tla al ali": (31.9890, 35.8570, "Tla’ Al Ali", "تلاع العلي"),
+            "shmeisani": (31.9680, 35.8880, "Shmeisani", "الشميساني"),
         }
         for key, (lat, lng, en, ar) in known.items():
             if key in value or ar in value:

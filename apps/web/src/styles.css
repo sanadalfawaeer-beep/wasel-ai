@@ -118,8 +118,8 @@ svg {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
 }
 
 .container {
@@ -348,7 +348,7 @@ html[dir='rtl'] .brand-copy strong {
 
 .nav a {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
   padding-block: 6px;
@@ -422,10 +422,10 @@ html[dir='rtl'] .brand-copy strong {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 50px;
-  padding: 11px 20px;
+  min-height: 52px;
+  padding: 12px 22px;
   border-radius: 6px;
-  border: 1px solid transparent;
+  border: 2px solid transparent;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
@@ -460,9 +460,9 @@ html[dir='rtl'] .brand-copy strong {
 }
 
 .btn.small {
-  min-height: 42px;
-  padding: 8px 14px;
-  font-size: 12px;
+  min-height: 46px;
+  padding: 9px 15px;
+  font-size: 13px;
 }
 
 .btn.light {
@@ -779,12 +779,12 @@ html[dir='rtl'] .brand-copy strong {
 
 .welcome-option-copy strong {
   color: #fff;
-  font-size: 17px;
+  font-size: 19px;
 }
 
 .welcome-option-copy small {
   color: var(--on-dark-muted);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .welcome-option > svg:last-child {
@@ -1088,7 +1088,7 @@ html[lang='ar'] .hero h1 {
 
 .voice-copy small {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .voice-notice {
@@ -1276,9 +1276,9 @@ html[lang='ar'] .hero h1 {
   background: var(--surface-2);
   color: var(--ink);
   border-radius: 6px;
-  min-height: 36px;
-  padding: 5px 12px;
-  font-size: 12px;
+  min-height: 42px;
+  padding: 7px 13px;
+  font-size: 13px;
   cursor: pointer;
 }
 
@@ -1288,8 +1288,8 @@ html[lang='ar'] .hero h1 {
 }
 
 .chip.small {
-  font-size: 11px;
-  min-height: 32px;
+  font-size: 12px;
+  min-height: 38px;
 }
 
 .origin-row {
@@ -1359,14 +1359,14 @@ html[lang='ar'] .hero h1 {
 }
 
 .output-title {
-  font-size: 19px;
+  font-size: 21px;
   margin-bottom: 12px;
 }
 
 .voice-choice-question {
   margin-block: -4px 12px;
   color: var(--ink);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
 }
 
@@ -1501,7 +1501,7 @@ html[lang='ar'] .hero h1 {
   flex-wrap: wrap;
   gap: 8px 13px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .trip-bottom {
@@ -1511,7 +1511,7 @@ html[lang='ar'] .hero h1 {
   gap: 8px;
   border-top: 1px solid var(--line);
   padding-top: 11px;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .trip-bottom strong {
@@ -1529,10 +1529,12 @@ html[lang='ar'] .hero h1 {
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
-  border-top: 1px dashed var(--line);
-  padding-block-start: 8px;
+  padding: 9px 13px;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+  border-radius: 6px;
+  background: var(--accent-soft);
   color: var(--accent);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
 }
 

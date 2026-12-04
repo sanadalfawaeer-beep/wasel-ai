@@ -212,13 +212,17 @@ type SpeechResultEvent = {
   results?: ArrayLike<SpeechResult>;
 };
 
+type SpeechErrorEvent = {
+  error?: string;
+};
+
 type SpeechRecognitionInstance = {
   lang: string;
   interimResults: boolean;
   continuous?: boolean;
   onresult: ((event: SpeechResultEvent) => void) | null;
   onend: (() => void) | null;
-  onerror: (() => void) | null;
+  onerror: ((event: SpeechErrorEvent) => void) | null;
   start: () => void;
   stop?: () => void;
   abort?: () => void;
@@ -262,6 +266,15 @@ function getBrowserPosition(): Promise<GeoPoint> {
       },
     );
   });
+}
+
+function ttsText(text: string, lang: Lang): string {
+  if (lang !== 'ar') return text;
+  return text
+    .replace(/الباصات/g, 'الحافلات')
+    .replace(/باصات/g, 'حافلات')
+    .replace(/الباص/g, 'الحافلة')
+    .replace(/باص/g, 'حافلة');
 }
 
 function normalizeVoiceText(value: string): string {
@@ -734,22 +747,6 @@ function PlanPage({
           <div className="app-head-copy">
             <h1>{tr(ui.planTitle)}</h1>
           </div>
-          <div className={`live-status ${dataStatus}`}>
-            <span className="live-dot" />
-            <div>
-              <strong>{tr(ui.heroCardTitle)}</strong>
-              <small>{tr(ui.heroCardMeta)}</small>
-            </div>
-            <span className={`micro-badge ${dataStatus}`}>
-              {dataStatus === 'live'
-                ? tr(ui.planLive)
-                : dataStatus === 'scheduled'
-                  ? tr(ui.planScheduled)
-                  : dataStatus === 'estimated'
-                    ? tr(ui.planEstimated)
-                    : tr(ui.heroCardDemo)}
-            </span>
-          </div>
         </div>
 
         {mode === 'visual' ? (
@@ -899,21 +896,23 @@ function PlanPage({
           </div>
         </form>
 
-        <div className={`origin-row ${originStatus}`}>
-          <span className="origin-pill">
-            {originStatus === 'locating' ? (
-              <span className="spinner" aria-hidden="true" />
-            ) : (
-              <MapPin size={14} aria-hidden="true" />
-            )}
-            {originLabel}
-          </span>
-          {originStatus === 'fallback' ? (
-            <button type="button" className="chip small" onClick={onUseLocation}>
-              {tr(ui.planLocationRetry)}
-            </button>
-          ) : null}
-        </div>
+        {originStatus !== 'unknown' ? (
+          <div className={`origin-row ${originStatus}`}>
+            <span className="origin-pill">
+              {originStatus === 'locating' ? (
+                <span className="spinner" aria-hidden="true" />
+              ) : (
+                <MapPin size={14} aria-hidden="true" />
+              )}
+              {originLabel}
+            </span>
+            {originStatus === 'fallback' ? (
+              <button type="button" className="chip small" onClick={onUseLocation}>
+                {tr(ui.planLocationRetry)}
+              </button>
+            ) : null}
+          </div>
+        ) : null}
 
         <div className="planner-output" aria-live="polite">
           {planning ? (
@@ -952,9 +951,7 @@ function PlanPage({
                 </p>
               ) : null}
               {mode === 'visual' ? (
-                <p className="voice-choice-question">
-                  {tr(ui.voiceAskChoice)} <span>{tr(ui.voiceChooseHint)}</span>
-                </p>
+                <p className="voice-choice-question">{tr(ui.voiceChooseHint)}</p>
               ) : null}
               <div className="trip-grid" aria-label={tr(ui.planAria)}>
                 {trips.map((trip, index) => (
@@ -1377,6 +1374,27 @@ function SettingsPage({
   showWelcome: () => void;
 }) {
   const tr = (value: Localized) => L(value, lang);
+  const [micNotice, setMicNotice] = useState('');
+
+  const testMicrophone = async () => {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setMicNotice(tr(ui.voiceMicMissing));
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream.getTracks().forEach((track) => track.stop());
+      setMicNotice(tr(ui.micWorks));
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'NotFoundError') {
+        setMicNotice(tr(ui.voiceMicMissing));
+      } else if (error instanceof DOMException && error.name === 'NotReadableError') {
+        setMicNotice(tr(ui.voiceMicBusy));
+      } else {
+        setMicNotice(tr(ui.voiceMicBlocked));
+      }
+    }
+  };
 
   return (
     <section id="settings" className="section section-tint page">
@@ -1481,6 +1499,21 @@ function SettingsPage({
               >
                 {tr(ui.settingsTestVoice)}
               </button>
+            </div>
+            <div className="settings-row">
+              <button
+                type="button"
+                className="btn secondary small"
+                onClick={() => void testMicrophone()}
+              >
+                <Mic size={15} aria-hidden="true" />
+                {tr(ui.settingsTestMic)}
+              </button>
+              {micNotice ? (
+                <p className="note" role="status">
+                  {micNotice}
+                </p>
+              ) : null}
             </div>
             <div className="settings-row">
               <label htmlFor="speech-rate">{tr(ui.settingsSpeechRate)}</label>
@@ -1641,6 +1674,25 @@ function App() {
     handsFree,
   } = settings;
   const tr = (value: Localized) => L(value, lang);
+  const micErrorMessage = (code?: string): string => {
+    switch (code) {
+      case 'not-allowed':
+      case 'service-not-allowed':
+        return tr(ui.voiceMicBlocked);
+      case 'audio-capture':
+        return tr(ui.voiceMicMissing);
+      case 'network':
+        return tr(ui.voiceMicNetwork);
+      case 'language-not-supported':
+        return tr(ui.voiceMicLanguage);
+      case 'no-speech':
+        return tr(ui.voiceNoInput);
+      case 'aborted':
+        return '';
+      default:
+        return tr(ui.voiceMicError);
+    }
+  };
   const voiceForLanguage =
     ttsVoice === 'browser'
       ? 'browser'
@@ -1702,11 +1754,11 @@ function App() {
   useEffect(() => {
     if (voiceForLanguage === 'browser' || !voiceEnabled) return;
     const prompts = new Set([
-      L(ui.welcomeVisualSample, lang),
-      L(ui.welcomeAudioChosen, lang),
-      L(ui.welcomeAudioAuto, lang),
-      L(ui.voiceAskChoice, lang),
-      L(ui.voiceChoiceShort, lang),
+      ttsText(L(ui.welcomeVisualSample, lang), lang),
+      ttsText(L(ui.welcomeAudioChosen, lang), lang),
+      ttsText(L(ui.welcomeAudioAuto, lang), lang),
+      ttsText(L(ui.voiceAskChoice, lang), lang),
+      ttsText(L(ui.voiceChoiceShort, lang), lang),
     ]);
     prompts.forEach((text) => {
       const url = `/api/tts?text=${encodeURIComponent(text)}&voice=${encodeURIComponent(voiceForLanguage)}&rate=${speechRate}`;
@@ -1805,7 +1857,7 @@ function App() {
 
     const recognition = new Recognition();
     bargeRecognitionRef.current = recognition;
-    recognition.lang = lang === 'ar' ? 'ar-JO' : 'en-US';
+    recognition.lang = lang === 'ar' ? 'ar' : 'en-US';
     recognition.interimResults = true;
     recognition.continuous = true;
 
@@ -1918,7 +1970,8 @@ function App() {
   const speak = (text: string, options: SpeakOptions = {}) => {
     if (!voiceEnabled && !options.forcePlayback) return;
     stopAudioAndSpeech();
-    lastSpokenRef.current = text;
+    const audibleText = ttsText(text, lang);
+    lastSpokenRef.current = audibleText;
     const runId = speechRunId.current;
 
     const finish = () => {
@@ -1949,10 +2002,10 @@ function App() {
         audioRef.current = audio;
       }
 
-      const url = `/api/tts?text=${encodeURIComponent(text)}&voice=${encodeURIComponent(voiceForLanguage)}&rate=${speechRate}`;
+      const url = `/api/tts?text=${encodeURIComponent(audibleText)}&voice=${encodeURIComponent(voiceForLanguage)}&rate=${speechRate}`;
       audio.onplay = () => {
         if (options.bargeIn && handsFree) {
-          startBargeIn(text, options.stage ?? 'destination', runId);
+          startBargeIn(audibleText, options.stage ?? 'destination', runId);
         }
       };
       audio.onended = () => {
@@ -1960,16 +2013,16 @@ function App() {
       };
       audio.onerror = () => {
         if (runId !== speechRunId.current) return;
-        speakBrowser(text, finish, runId, options);
+        speakBrowser(audibleText, finish, runId, options);
       };
       audio.src = url;
       audio.volume = 1;
       void audio.play().catch(() => {
         if (runId !== speechRunId.current) return;
-        speakBrowser(text, finish, runId, options);
+        speakBrowser(audibleText, finish, runId, options);
       });
     } else {
-      speakBrowser(text, finish, runId, options);
+      speakBrowser(audibleText, finish, runId, options);
     }
   };
 
@@ -2138,6 +2191,10 @@ function App() {
     }
 
     if (!results.length) {
+      if (!planMessage) {
+        planMessage = tr(ui.planNoResults);
+        setPlanNote(planMessage);
+      }
       setTrips([]);
       setPlanning(false);
       setVoicePrompt(planMessage);
@@ -2214,32 +2271,6 @@ function App() {
 
   const chooseTripByVoice = (transcript: string) => {
     const value = normalizeVoiceText(transcript);
-
-    if (/(اسرع|fastest)/.test(value)) {
-      const fastest = [...trips].sort(
-        (a, b) => a.next + a.ride - (b.next + b.ride),
-      )[0];
-      if (fastest) {
-        selectTrip(fastest);
-        return;
-      }
-    }
-
-    if (/(اقرب|closest)/.test(value)) {
-      const closest = [...trips].sort((a, b) => a.walk - b.walk)[0];
-      if (closest) {
-        selectTrip(closest);
-        return;
-      }
-    }
-
-    if (/(اكثر|most)/.test(value) && /(مقاعد|seats)/.test(value)) {
-      const mostSeats = [...trips].sort((a, b) => (b.seats ?? -1) - (a.seats ?? -1))[0];
-      if (mostSeats) {
-        selectTrip(mostSeats);
-        return;
-      }
-    }
 
     let index = parseSpokenIndex(value) ?? -1;
 
@@ -2516,7 +2547,7 @@ function App() {
     try {
       const recognition = new Recognition();
       recognitionRef.current = recognition;
-      recognition.lang = lang === 'ar' ? 'ar-JO' : 'en-US';
+      recognition.lang = lang === 'ar' ? 'ar' : 'en-US';
       recognition.interimResults = true;
       recognition.onresult = (event) => {
         const result = event.results?.[0];
@@ -2576,11 +2607,12 @@ function App() {
           setVoiceNotice(tr(ui.voiceNoInput));
         }
       };
-      recognition.onerror = () => {
+      recognition.onerror = (event) => {
         if (recognitionRef.current !== recognition) return;
         recognitionRef.current = null;
         setVoiceListening(false);
-        setVoiceNotice(tr(ui.voiceMicError));
+        const message = micErrorMessage(event?.error);
+        if (message) setVoiceNotice(message);
       };
       recognition.start();
       setVoiceListening(true);
@@ -2645,7 +2677,7 @@ function App() {
     let failed = false;
     try {
       const recognition = new Recognition();
-      recognition.lang = lang === 'ar' ? 'ar-JO' : 'en-US';
+      recognition.lang = lang === 'ar' ? 'ar' : 'en-US';
       recognition.interimResults = true;
       recognition.onresult = (event) => {
         const transcript = event.results?.[0]?.[0]?.transcript?.trim();
@@ -2660,10 +2692,10 @@ function App() {
           setNotice(heard ? tr(ui.commTranscribed) : tr(ui.voiceNoInput));
         }
       };
-      recognition.onerror = () => {
+      recognition.onerror = (event) => {
         failed = true;
         setListening(false);
-        setNotice(tr(ui.voiceMicError));
+        setNotice(micErrorMessage(event?.error));
       };
       recognition.start();
       setListening(true);

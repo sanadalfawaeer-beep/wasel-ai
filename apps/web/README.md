@@ -61,7 +61,7 @@ The first plan asks for browser location permission so the route can start from 
 
 ## Voice troubleshooting
 
-Voice input uses the browser SpeechRecognition API and requires a **secure context**:
+Voice input uses the browser SpeechRecognition API and requires a **secure context**. Arabic recognition uses the generic `ar` locale for wider browser support; the neural voice still uses the Jordanian `ar-JO` voices.
 
 - Use `http://localhost:5174` on the same PC, or serve the site over HTTPS.
 - Plain `http://192.168.x.x` addresses are not secure contexts, so browsers block the microphone. They may also be unreachable from a phone because of Wi-Fi client isolation or the Windows firewall.
@@ -70,7 +70,8 @@ Voice input uses the browser SpeechRecognition API and requires a **secure conte
 - Allow microphone access when prompted.
 - Natural replies use the local `/api/tts` endpoint with `ar-JO-SanaNeural` or `ar-JO-TaimNeural`. If the API is unavailable, the browser voice is used.
 - Browser fallback needs an Arabic voice installed in the OS/browser.
-- If voice is unavailable, the page shows a warning with the specific reason and the destination form still works.
+- If voice is unavailable, the page shows a specific warning: blocked permission, missing microphone, no internet, unsupported language, or an unsupported browser. The destination form still works.
+- Settings has a **Test microphone** button. It requests permission, checks the device, and reports whether the microphone works.
 - Hands-free listening can be turned off in Settings. When enabled, the assistant starts listening again after each spoken prompt.
 
 ## Accessibility notes

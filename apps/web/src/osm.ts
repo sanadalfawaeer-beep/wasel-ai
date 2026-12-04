@@ -75,6 +75,66 @@ const LOCAL_PLACES: Array<{ keys: string[]; place: OsmPlace }> = [
       address: '7th Circle, Amman',
     },
   },
+  {
+    keys: ['abdali', 'العبدلي'],
+    place: {
+      lat: 31.9614,
+      lon: 35.9065,
+      label: 'Abdali, Amman',
+      labelAr: 'العبدلي',
+      address: 'Abdali, Amman',
+    },
+  },
+  {
+    keys: ['mecca mall', 'مكة مول'],
+    place: {
+      lat: 31.9306,
+      lon: 35.8759,
+      label: 'Mecca Mall, Amman',
+      labelAr: 'مكة مول',
+      address: 'Mecca Mall, Amman',
+    },
+  },
+  {
+    keys: ['jubeiha', 'الجبيهة'],
+    place: {
+      lat: 32.015,
+      lon: 35.871,
+      label: 'Jubeiha, Amman',
+      labelAr: 'الجبيهة',
+      address: 'Jubeiha, Amman',
+    },
+  },
+  {
+    keys: ['marka', 'ماركا'],
+    place: {
+      lat: 31.98,
+      lon: 35.99,
+      label: 'Marka, Amman',
+      labelAr: 'ماركا',
+      address: 'Marka, Amman',
+    },
+  },
+  {
+    keys: ['tla al ali', 'tla’ al ali', 'تلاع العلي'],
+    place: {
+      lat: 31.989,
+      lon: 35.857,
+      label: 'Tla’ Al Ali, Amman',
+      labelAr: 'تلاع العلي',
+      address: 'Tla’ Al Ali, Amman',
+    },
+  },
+  {
+    keys: ['shmeisani', 'الشميساني'],
+    place: {
+      lat: 31.968,
+      lon: 35.888,
+      label: 'Shmeisani, Amman',
+      labelAr: 'الشميساني',
+      address: 'Shmeisani, Amman',
+    },
+  },
 ];
 
 function normalized(value: string): string {
