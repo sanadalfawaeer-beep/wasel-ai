@@ -39,6 +39,7 @@ export const L = (value: Localized, lang: Lang): string => value[lang];
 export const navItems = [
   { path: '/', label: l('خطط', 'Plan') },
   { path: '/trip', label: l('الرحلة', 'Trip') },
+  { path: '/simulation', label: l('المحاكاة', 'Simulation') },
   { path: '/chat', label: l('محادثة', 'Chat') },
   { path: '/settings', label: l('إعدادات', 'Settings') },
 ];
@@ -881,6 +882,38 @@ export const quickMessages: Localized[] = [
   l('استنى أطلع.', 'Wait until I board.'),
   l('المحطة الجاية مجمع الشمال؟', 'Next stop North Complex?'),
 ];
+
+export const sim = {
+  title: l('محاكاة الحافلة', 'Bus simulation'),
+  subtitle: l('بيانات تجريبية لتجربة الهاردوير.', 'Demo data for hardware testing.'),
+  current: l('الركاب الآن', 'Passengers now'),
+  entered: l('دخلوا', 'Entered'),
+  exited: l('نزلوا', 'Exited'),
+  occupancy: l('الامتلاء', 'Occupancy'),
+  capacity: l('السعة', 'Capacity'),
+  controls: l('التحكم', 'Controls'),
+  start: l('ابدأ', 'Start'),
+  pause: l('إيقاف', 'Pause'),
+  reset: l('إعادة', 'Reset'),
+  reverse: l('اعكس', 'Reverse'),
+  enter: l('دخول', 'Enter'),
+  exit: l('خروج', 'Exit'),
+  random: l('عشوائي', 'Random'),
+  demo: l('تجربة 5/2/4', 'Demo 5/2/4'),
+  activity: l('الحركة', 'Activity'),
+  noEvents: l('ما في حركة بعد.', 'No activity yet.'),
+  busStatus: l('حالة الحافلة', 'Bus status'),
+  route: l('المسار', 'Route'),
+  nextStop: l('المحطة الجاية', 'Next stop'),
+  position: l('الموقع', 'Position'),
+  gps: l('GPS', 'GPS'),
+  simulation: l('محاكاة', 'Simulation'),
+  hardwareReady: l('الهاردوير جاهز للربط.', 'Hardware is ready to connect.'),
+  moving: l('الحافلة تتحرك', 'Bus moving'),
+  stopped: l('الحافلة واقفة', 'Bus stopped'),
+  arrived: l('وصلت الحافلة', 'Bus arrived'),
+  readStatus: l('اقرأ الحالة', 'Read status'),
+};
 
 export const modeIcons = {
   visual: Volume2,

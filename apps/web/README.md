@@ -43,6 +43,7 @@ npm run build
 |---|---|
 | `/` | Press-to-talk or type a destination, hear the bus options, pick a bus for its seat map, and view the OSM destination map |
 | `/trip` | Seven-step rider journey and audio/visual help switch |
+| `/simulation` | Bus passenger-count and GPS simulation for the hardware demo, with enter/exit controls, occupancy, route progress, and an event feed |
 | `/chat` | Rider–driver chat |
 | `/settings` | Language, audio/visual help mode, preferred bus line, motion, natural/browser voice, speech rate, hands-free listening, auto-read, haptics, reset, show welcome again |
 
@@ -54,6 +55,10 @@ Settings are stored in `localStorage` under `accessible-brt-settings`.
 - Real transit: routes, lines, stops, and scheduled departure times come from a local snapshot of the official Amman Bus/BRT timetable. The rider’s location is used as the origin. The UI labels these as **Scheduled**, never **Live**, and links to **Amman Bus** for attribution.
 - OpenStreetMap: destination coordinates come from Nominatim (with local Amman fallbacks) and the destination map is an OpenStreetMap embed with attribution.
 - Simulated fallback: when the transit API is unavailable, the app says so and uses demo data for the results. Seat counts, seat states, and driver replies are demo data and labelled as such. Real occupancy needs an operator APC feed or crowdsourced reports; live arrival data needs GTFS-RT or an operator API.
+
+## Hardware simulation
+
+`/simulation` is a browser-only demonstration of the SMART BRT ESP32 feed: passengers entering/exiting, occupancy, route progress, GPS coordinates, and events. It does not connect to the ESP32 yet. The next integration step is to point the simulation at a hardware API (or proxy the existing `smart-brt` server) and switch between simulation and live mode.
 
 ## Location
 

@@ -2695,6 +2695,400 @@ html[dir='rtl'] .phone-body blockquote {
   max-width: 760px;
 }
 
+/* Bus simulation */
+.sim-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.sim-head h1 {
+  margin: 8px 0 4px;
+  font-size: clamp(34px, 5vw, 52px);
+}
+
+.sim-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.sim-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sim-pill.is-live {
+  border-color: color-mix(in srgb, var(--ok) 30%, var(--line));
+  background: #ecfdf8;
+  color: var(--ok);
+}
+
+.sim-pill-muted {
+  background: var(--surface-2);
+}
+
+.sim-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.sim-pill.is-live .sim-status-dot {
+  background: var(--ok);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.sim-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.sim-stat {
+  display: grid;
+  gap: 2px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.sim-stat strong {
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+.sim-stat > span:last-of-type {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.sim-stat-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 7px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--accent);
+}
+
+.sim-stat-icon.enter {
+  background: #ecfdf8;
+  color: var(--ok);
+}
+
+.sim-stat-icon.exit {
+  background: #fdf4e8;
+  color: var(--warn);
+}
+
+.sim-stat-icon.occupancy {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.sim-capacity {
+  height: 8px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--surface-2);
+}
+
+.sim-capacity i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--ok), var(--accent));
+  transition: width 0.25s ease;
+}
+
+.sim-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.sim-controls .btn {
+  min-height: 42px;
+}
+
+.sim-controls .btn.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.sim-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.sim-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.sim-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.sim-card-head h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.sim-card-head > svg {
+  color: var(--accent);
+}
+
+.sim-progress-value {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sim-route {
+  position: relative;
+  height: 150px;
+  margin: 8px 0 16px;
+}
+
+.sim-route-line {
+  position: absolute;
+  inset-inline: 18px;
+  top: 50%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--surface-2);
+  transform: translateY(-50%);
+}
+
+.sim-route-line i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.15s linear;
+}
+
+.sim-station {
+  position: absolute;
+  top: calc(50% + 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 110px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.sim-station svg {
+  box-sizing: content-box;
+  padding: 3px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.sim-station b {
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sim-station.start {
+  left: 0;
+  align-items: flex-start;
+}
+
+.sim-station.end {
+  right: 0;
+  align-items: flex-end;
+}
+
+.sim-bus-marker {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 0 4px var(--surface);
+  transform: translate(-50%, -50%);
+  transition: left 0.15s linear;
+  z-index: 2;
+}
+
+.sim-route-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.sim-route-meta b {
+  color: var(--ink);
+}
+
+.sim-notice {
+  margin-top: 10px;
+}
+
+.sim-kv {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 13px;
+}
+
+.sim-kv:last-child {
+  border-bottom: 0;
+}
+
+.sim-kv span {
+  color: var(--muted);
+}
+
+.sim-kv b {
+  text-align: end;
+}
+
+.sim-activity {
+  margin-top: 0;
+}
+
+.sim-events {
+  display: grid;
+  gap: 6px;
+  max-height: 300px;
+  overflow: auto;
+}
+
+.sim-event {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-2);
+  font-size: 12px;
+}
+
+.sim-event.enter {
+  border-inline-start: 3px solid var(--ok);
+}
+
+.sim-event.exit {
+  border-inline-start: 3px solid var(--warn);
+}
+
+.sim-event-icon {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.sim-event b {
+  color: var(--ink);
+}
+
+.sim-event-time {
+  margin-inline-start: auto;
+  color: var(--muted);
+}
+
+.sim-event strong {
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .sim-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sim-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .sim-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sim-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .sim-card {
+    padding: 16px;
+  }
+
+  .sim-route {
+    height: 170px;
+  }
+
+  .sim-station {
+    width: 86px;
+    font-size: 10px;
+  }
+
+  .sim-station b {
+    font-size: 10px;
+    white-space: normal;
+  }
+
+  .sim-bus-marker {
+    width: 34px;
+    height: 34px;
+  }
+}
+
 /* Footer */
 .footer {
   background: var(--dark);

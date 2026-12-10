@@ -25,6 +25,7 @@ import {
   quickDestinations,
   quickMessages,
   seatSections,
+  sim,
   ui,
   type Lang,
   type Localized,
@@ -33,6 +34,7 @@ import {
   type SeatSection,
   type TripOption,
 } from './content';
+import SimulationPage from './SimulationPage';
 import {
   geocodeDestination,
   localPlace,
@@ -122,6 +124,7 @@ function loadSettings(): SettingsState {
 const pageTitles: Record<string, Localized> = {
   '/': ui.planTitle,
   '/trip': ui.journeyTitle,
+  '/simulation': sim.title,
   '/chat': ui.commTitle,
   '/settings': ui.settingsTitle,
 };
@@ -2877,6 +2880,11 @@ function App() {
               />
             }
           />
+          <Route
+            path="/simulation"
+            element={<SimulationPage lang={lang} speak={speak} />}
+          />
+
           <Route
             path="/chat"
             element={
